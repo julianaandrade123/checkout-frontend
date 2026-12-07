@@ -96,3 +96,9 @@ O `npm run dev` usa um proxy do Vite (`/api/carrinho` → serviço de Carrinho,
 
 Todas as chamadas exigem o JWT do serviço de Identidade. Enquanto não houver tela de login integrada,
 as telas pedem para colar o token (guardado em `localStorage`, chave `checkout-token`).
+
+## Testando sem os outros serviços
+
+`npm run mock` sobe um Carrinho falso (porta 8080) e um Pedidos falso (porta 8008) que aceitam qualquer token
+(menos `expirado`, que devolve 401). Cartões de teste: final `0002` = recusado, final `0503` = pagamento
+indisponível (pedido fica pendente). Qualquer outro número é aprovado, assim como o Pix.
