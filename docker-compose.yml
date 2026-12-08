@@ -1,0 +1,17 @@
+# Sobe o frontend em http://localhost:3000
+#   docker compose up --build
+#
+# Os backends (Carrinho 8080 e Pedidos 8008) são acessados na sua máquina via
+# host.docker.internal. Para apontar para outro lugar, crie um arquivo .env com:
+#   CARRINHO_URL=http://meu-host:8080
+#   PEDIDOS_URL=http://meu-host:8008
+services:
+  frontend:
+    build: .
+    ports:
+      - "3000:80"
+    environment:
+      CARRINHO_URL: ${CARRINHO_URL:-http://host.docker.internal:8080}
+      PEDIDOS_URL: ${PEDIDOS_URL:-http://host.docker.internal:8008}
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # necessário no Linux; o Docker Desktop já tem

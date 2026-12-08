@@ -1,0 +1,16 @@
+# Frontend + servidor falso, sem precisar dos backends reais:
+#   docker compose -f docker-compose.yml -f docker-compose.mock.yml up --build
+services:
+  mock:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./mock:/app/mock:ro
+    command: node mock/servidor-mock.mjs
+
+  frontend:
+    depends_on:
+      - mock
+    environment:
+      CARRINHO_URL: http://mock:8080
+      PEDIDOS_URL: http://mock:8008

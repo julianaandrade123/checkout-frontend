@@ -102,3 +102,17 @@ as telas pedem para colar o token (guardado em `localStorage`, chave `checkout-t
 `npm run mock` sobe um Carrinho falso (porta 8080) e um Pedidos falso (porta 8008) que aceitam qualquer token
 (menos `expirado`, que devolve 401). Cartões de teste: final `0002` = recusado, final `0503` = pagamento
 indisponível (pedido fica pendente). Qualquer outro número é aprovado, assim como o Pix.
+
+## Docker
+
+```bash
+# frontend apontando para Carrinho (8080) e Pedidos (8008) rodando na sua máquina
+docker compose up --build
+
+# frontend + servidor falso, sem precisar dos backends
+docker compose -f docker-compose.yml -f docker-compose.mock.yml up --build
+```
+
+Acesse http://localhost:3000. O container usa nginx: serve o site (com fallback para as rotas do React)
+e repassa `/api/carrinho` e `/api/pedidos` para os serviços definidos em `CARRINHO_URL` e `PEDIDOS_URL`
+(veja `.env.example`), o mesmo papel do proxy do Vite em desenvolvimento.
